@@ -1,0 +1,64 @@
+name: build
+
+# Tidings is written in Rust in suite-rs (crates/tidings). This repo holds its packaging and releases:
+# CI builds the crate at the commit named in suite-rs.ref. A tag vX.Y.Z publishes the .deb.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  package-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out suite-rs at the pinned commit
+        run: |
+          git clone --quiet https://github.com/Quezka/suite-rs.git suite-rs
+          git -C suite-rs checkout --quiet "$(cat suite-rs.ref)"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: suite-rs
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev
+      - name: Test
+        run: cargo test --release -p tidings --manifest-path suite-rs/Cargo.toml
+      - name: Build and package
+        run: |
+          cargo build --release -p tidings --manifest-path suite-rs/Cargo.toml
+          version=$(grep -m1 '^version' suite-rs/crates/tidings/Cargo.toml | cut -d'"' -f2)
+          scripts/build_deb.sh suite-rs/target/release/tidings "$version" dist
+      - uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: Tidings-Linux
+          path: dist/*.deb
+
+  release:
+    needs: [package-linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          python3 scripts/release_notes.py "$version" > notes.md
+          cat >> notes.md <<'NOTES'
+
+          ## Install
+
+          **Linux (Debian / Ubuntu):** `sudo apt install ./quezka-tidings_*_amd64.deb`, then open Tidings and press *Refresh*.
+          Set each source's lean and follow your stocks on the Markets tab.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Tidings $version" --notes-file notes.md \
+            artifacts/Tidings-Linux/*.deb

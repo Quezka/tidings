@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to Tidings. Versions follow [Semantic Versioning](https://semver.org).
+
+## [0.1.0] - 2026-11-16
+
+- **The same story from many sources.** Tidings pulls your chosen news feeds, groups articles about the same thing, and shows one headline with a bar of how much comes from the left, the centre and the right.
+- **Blindspots.** A tab for the stories one side isn't covering at all.
+- **Markets.** Follow stocks by symbol; see their news from finance feeds and from the general news that mentions them.
+- **Sources you control.** Set each source's lean (Left ↔ Right), turn one on or off, or add your own feed. Everything stays on your computer.

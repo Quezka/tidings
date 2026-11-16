@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata: what Ubuntu App Center / GNOME Software show about Tidings. -->
+<component type="desktop-application">
+  <id>io.github.quezka.Tidings</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Tidings</name>
+  <summary>Your own news reader</summary>
+  <developer id="io.github.quezka">
+    <name>Quezka</name>
+  </developer>
+
+  <description>
+    <p>
+      Tidings pulls news from the sources you choose and groups the same story across all of them, so you
+      see one headline with who is covering it. A coverage bar shows how much of it comes from the left, the
+      centre and the right, and Blindspots gathers the stories one side isn't covering at all.
+    </p>
+    <p>
+      The Markets tab follows the stocks you care about and shows their news, from finance feeds and from the
+      general news that mentions them. Every source's lean is yours to set, and everything stays on your computer.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.quezka.Tidings.desktop</launchable>
+  <provides>
+    <binary>tidings</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/Quezka/tidings</url>
+  <url type="bugtracker">https://github.com/Quezka/tidings/issues</url>
+
+  <categories>
+    <category>Network</category>
+    <category>News</category>
+  </categories>
+  <keywords>
+    <keyword>news</keyword>
+    <keyword>rss</keyword>
+    <keyword>stocks</keyword>
+  </keywords>
+
+  <content_rating type="oars-1.1"/>
+
+  <!-- Newest first. Every released version needs an entry. -->
+  <releases>
+    <release version="0.1.0" date="2026-11-16">
+      <description>
+        <p>First release: stories grouped across sources, blindspots, a markets watchlist, and source leans you set.</p>
+      </description>
+    </release>
+  </releases>
+</component>

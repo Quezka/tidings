@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tidings
+GenericName=News Reader
+Comment=Your own news reader: the same story from many sides, plus stock news
+Exec=tidings
+Icon=io.github.quezka.Tidings
+Terminal=false
+Categories=Network;News;
+Keywords=news;rss;feed;stocks;markets;bias;
+StartupWMClass=io.github.quezka.Tidings
