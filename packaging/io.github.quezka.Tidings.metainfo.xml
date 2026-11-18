@@ -45,6 +45,11 @@
 
   <!-- Newest first. Every released version needs an entry. -->
   <releases>
+    <release version="0.1.1" date="2026-11-18">
+      <description>
+        <p>Refreshes the news on open and every half hour while open.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-16">
       <description>
         <p>First release: stories grouped across sources, blindspots, a markets watchlist, and source leans you set.</p>
