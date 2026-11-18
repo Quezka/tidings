@@ -2,6 +2,10 @@
 
 All notable changes to Tidings. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.2.0] - 2026-11-18
+
+- **Open the articles.** Tap a story to unfold every source covering it — each with its name, how long ago, and a headline you can click to read the full article in your browser.
+
 ## [0.1.1] - 2026-11-18
 
 - **Keeps itself fresh.** Tidings pulls the latest news when you open it and again every half hour while it's open, so the stories are current without pressing Refresh.
