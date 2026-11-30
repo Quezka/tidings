@@ -45,6 +45,9 @@
 
   <!-- Newest first. Every released version needs an entry. -->
   <releases>
+    <release version="0.3.1" date="2026-11-30">
+      <description><p>A start-up screen like the other suite apps.</p></description>
+    </release>
     <release version="0.3.0" date="2026-11-30">
       <description><p>Suite look with a resizable sidebar, European and Russian sources, and market charts.</p></description>
     </release>

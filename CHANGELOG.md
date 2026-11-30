@@ -2,6 +2,10 @@
 
 All notable changes to Tidings. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.3.1] - 2026-11-30
+
+- **Start-up screen:** the app's icon and name in its own colour for a moment while it opens, like the other suite apps.
+
 ## [0.3.0] - 2026-11-30
 
 - **Looks like the rest of the suite:** a sidebar you can widen by dragging its edge, a title on every page, the same margins as Tether and Quay.
