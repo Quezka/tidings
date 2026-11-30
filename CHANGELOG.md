@@ -2,6 +2,10 @@
 
 All notable changes to Tidings. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.4.0] - 2026-11-30
+
+- **Tidings on Windows:** a setup for Windows (installs for your user), also offered by Quay. Your data lives in AppData; feeds load without console windows flashing up.
+
 ## [0.3.1] - 2026-11-30
 
 - **Start-up screen:** the app's icon and name in its own colour for a moment while it opens, like the other suite apps.

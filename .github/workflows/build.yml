@@ -1,7 +1,7 @@
 name: build
 
 # Tidings is written in Rust in suite-rs (crates/tidings). This repo holds its packaging and releases:
-# CI builds the crate at the commit named in suite-rs.ref. A tag vX.Y.Z publishes the .deb.
+# CI builds the crate at the commit named in suite-rs.ref. A tag vX.Y.Z publishes the .deb and the Windows setup.
 
 on:
   push:
@@ -36,8 +36,50 @@ jobs:
           name: Tidings-Linux
           path: dist/*.deb
 
+  package-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out suite-rs at the pinned commit
+        shell: bash
+        run: |
+          git clone --quiet https://github.com/Quezka/suite-rs.git suite-rs
+          git -C suite-rs checkout --quiet "$(cat suite-rs.ref)"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: suite-rs
+      - name: Build
+        run: cargo build --release -p tidings --manifest-path suite-rs/Cargo.toml
+      - name: Install Inno Setup (if the runner lacks it)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+      - name: Make the setup
+        shell: bash
+        env:
+          # Git Bash would turn ISCC's /D... switches into paths.
+          MSYS_NO_PATHCONV: "1"
+          MSYS2_ARG_CONV_EXCL: "*"
+        run: |
+          version=$(grep -m1 '^version' suite-rs/crates/tidings/Cargo.toml | cut -d'"' -f2)
+          mkdir -p app dist
+          cp suite-rs/target/release/tidings.exe app/Tidings.exe
+          app/Tidings.exe --write-icon dist/tidings.ico
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" \
+            "/DAppVersion=$version" "/DPublisher=Quezka" "/DHomepage=https://github.com/Quezka/tidings" \
+            "/DSourceDir=$(cygpath -w "$PWD/app")" "/DIconFile=$(cygpath -w "$PWD/dist/tidings.ico")" \
+            "/DOutputDir=$(cygpath -w "$PWD/dist")" packaging/tidings.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: Tidings-Windows
+          path: dist/*-setup.exe
+
   release:
-    needs: [package-linux]
+    needs: [package-linux, package-windows]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -59,6 +101,9 @@ jobs:
 
           **Linux (Debian / Ubuntu):** `sudo apt install ./quezka-tidings_*_amd64.deb`, then open Tidings and press *Refresh*.
           Set each source's lean and follow your stocks on the Markets tab.
+
+          **Windows:** download `Tidings-…-windows-x64-setup.exe` and run it. It installs for your user (no admin
+          needed). It isn't code-signed, so SmartScreen may warn you: choose *More info → Run anyway*.
           NOTES
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "Tidings $version" --notes-file notes.md \
-            artifacts/Tidings-Linux/*.deb
+            artifacts/Tidings-Linux/*.deb artifacts/Tidings-Windows/*-setup.exe
