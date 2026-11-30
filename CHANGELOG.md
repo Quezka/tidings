@@ -2,6 +2,13 @@
 
 All notable changes to Tidings. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.3.0] - 2026-11-30
+
+- **Looks like the rest of the suite:** a sidebar you can widen by dragging its edge, a title on every page, the same margins as Tether and Quay.
+- **European and Russian news:** Euronews, Politico Europe, DW and France 24 in English; Meduza, Novaya Gazeta Europe, Kommersant, RBC, Interfax and TASS in Russian, with a Russian language filter. They are added to your sources once (remove any you don't want in Sources).
+- **Market charts:** S&P 500, Nasdaq, Euro Stoxx 50, FTSE MIB, EUR/USD and Bitcoin at the top of Markets, and a price chart for every stock you follow, over 1 day to 5 years (hover the chart for the price on that day).
+- Windows: data is kept in your AppData folder.
+
 ## [0.2.0] - 2026-11-18
 
 - **Open the articles.** Tap a story to unfold every source covering it — each with its name, how long ago, and a headline you can click to read the full article in your browser.
