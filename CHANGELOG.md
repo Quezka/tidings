@@ -2,6 +2,14 @@
 
 All notable changes to Tidings. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.5.0] - 2026-12-14
+
+- **A fresh look for every screen.** Bigger text and bigger buttons and click targets, easier to read and to hit.
+- Empty lists and pages now say what goes there and how to add the first item, instead of showing a blank space.
+- Dialog buttons always stay visible, even when the dialog is taller than the window.
+- Every screen fits small laptop screens (1366x768) and narrow windows.
+- The political lean steps have names, and small text is bigger.
+
 ## [0.4.0] - 2026-11-30
 
 - **Tidings on Windows:** a setup for Windows (installs for your user), also offered by Quay. Your data lives in AppData; feeds load without console windows flashing up.
